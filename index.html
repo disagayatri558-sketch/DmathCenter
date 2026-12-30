@@ -96,21 +96,58 @@
   <div id="dmath-login-screen" class="fixed inset-0 z-[60] flex items-center justify-center bg-maroon-soft/95 backdrop-blur-sm p-4 no-print">
     <div class="w-full max-w-sm rounded-2xl bg-white border border-maroon-border shadow-xl p-6 modal-animate">
       <div class="flex flex-col items-center text-center mb-5">
-        <svg viewBox="0 0 260 110" class="w-36 h-auto mb-1" xmlns="http://www.w3.org/2000/svg">
-          <path d="M98 14 C138 14 166 30 166 56 C166 82 138 96 98 96 L82 96 L82 88 L90 88 L90 22 L82 22 L82 14 Z M107 26 L107 84 C132 84 147 73 147 56 C147 38 132 26 107 26 Z" fill="#5C0A22"/>
-          <g fill="#5C0A22">
-            <circle cx="122" cy="40" r="5" fill="#5C0A22"/>
-            <circle cx="122" cy="40" r="2" fill="#FFFFFF"/>
-            <rect x="120.5" y="30" width="3" height="6" rx="1"/>
-            <polygon points="118,44 121.5,45 111,76 108,75"/>
-            <polygon points="126,44 122.5,45 133,74 136,73"/>
-            <rect x="111" y="59" width="22" height="2.5" rx="1"/>
-          </g>
-          <path d="M62 76 C50 60 66 38 100 28 C142 15 188 18 198 34 C208 50 182 72 138 85 C98 97 72 90 62 76 Z" fill="none" stroke="#FFFFFF" stroke-width="6"/>
-          <path d="M62 76 C52 62 68 42 96 32" fill="none" stroke="#5C0A22" stroke-width="5" stroke-linecap="round"/>
-          <path d="M168 24 C188 26 198 34 195 45 C190 62 158 78 122 87 C88 95 66 89 62 76" fill="none" stroke="#5C0A22" stroke-width="5.5" stroke-linecap="round"/>
-          <text x="130" y="108" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="25" fill="#5C0A22" letter-spacing="-0.5">DMathCenter</text>
-        </svg>
+        <svg viewBox="0 0 300 135" class="w-48 h-auto mx-auto" xmlns="http://www.w3.org/2000/svg">
+  <!-- Huruf D tebal dengan lengkungan khas -->
+  <path
+    d="M112 18 C126 16 142 15 154 17 C184 22 200 40 200 62 C200 84 182 100 150 103 C136 104 120 103 106 102 L113 96 L113 26 L104 20 Z M127 28 L127 91 C146 92 162 88 171 78 C178 70 180 55 174 43 C167 31 149 27 127 28 Z"
+    fill="#5C0A22"
+  />
+
+  <!-- Jangka matematika di tengah huruf D -->
+  <g fill="#5C0A22">
+    <!-- Kenop atas jangka -->
+    <rect x="148" y="34" width="6" height="6" rx="1.5" />
+    <!-- Engsel lingkaran jangka -->
+    <circle cx="151" cy="46" r="6.5" />
+    <circle cx="151" cy="46" r="2.5" fill="#FFFFFF" />
+    <!-- Kaki kiri jangka -->
+    <path d="M147 52 L150.5 53 L138 86 L135 85 Z" />
+    <!-- Kaki kanan jangka -->
+    <path d="M155 52 L151.5 53 L164 85 L167 84 Z" />
+    <!-- Palang penyangga jangka -->
+    <rect x="142" y="68" width="21" height="3.2" rx="1.5" />
+  </g>
+
+  <!-- Garis orbit / elips miring -->
+  <path
+    d="M84 89 C76 77 92 58 122 44"
+    fill="none"
+    stroke="#5C0A22"
+    stroke-width="6.5"
+    stroke-linecap="round"
+  />
+  <path
+    d="M196 36 C214 40 220 51 213 64 C203 82 168 98 130 101 C102 103 86 98 83 89"
+    fill="none"
+    stroke="#5C0A22"
+    stroke-width="7.5"
+    stroke-linecap="round"
+  />
+
+  <!-- Teks DMathCenter -->
+  <text
+    x="150"
+    y="126"
+    text-anchor="middle"
+    font-family="Inter, sans-serif"
+    font-weight="800"
+    font-size="28"
+    fill="#5C0A22"
+    letter-spacing="-0.6"
+  >
+    DMathCenter
+  </text>
+</svg>
         <h1 class="text-lg font-bold text-maroon-dark mt-1">Masuk ke DMathCenter</h1>
         <p class="text-xs text-gray-500 mt-0.5">Masukkan password untuk mengakses data les.</p>
       </div>
