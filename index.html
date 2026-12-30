@@ -12,7 +12,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <!-- Google Fonts: Inter -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  
+
   <script>
     tailwind.config = {
       theme: {
@@ -41,7 +41,6 @@
       color: #1F2937;
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -57,7 +56,6 @@
       background: #7A1534;
     }
 
-    /* Print Styles */
     @media print {
       body {
         background: white !important;
@@ -81,7 +79,6 @@
       display: none;
     }
 
-    /* Modal Animation */
     @keyframes fadeInScale {
       from { opacity: 0; transform: scale(0.95); }
       to { opacity: 1; transform: scale(1); }
@@ -90,46 +87,72 @@
       animation: fadeInScale 0.2s ease-out forwards;
     }
   </style>
-<style>
-/* Styles for the starter page. They only apply to its own classes. */
-.hello-page {
-  margin: 0;
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  background: #f5f2ed;
-  color: #1b1817;
-}
-
-.hello-card {
-  max-width: 28rem;
-  margin: 1.5rem;
-  padding: 2rem;
-  border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
-}
-
-.hello-card h1 {
-  margin-top: 0;
-  color: #c2560c;
-}
-
-.hello-card button {
-  padding: 0.6rem 1.2rem;
-  border: 0;
-  border-radius: 8px;
-  background: #fe9615;
-  color: #1b1817;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-</style>
 </head>
 <body class="antialiased">
+
+  <!-- ========================================== -->
+  <!-- LAYAR MASUK PASSWORD (AWALAN LAMAN)        -->
+  <!-- ========================================== -->
+  <div id="dmath-login-screen" class="fixed inset-0 z-[60] flex items-center justify-center bg-maroon-soft/95 backdrop-blur-sm p-4 no-print">
+    <div class="w-full max-w-sm rounded-2xl bg-white border border-maroon-border shadow-xl p-6 modal-animate">
+      <div class="flex flex-col items-center text-center mb-5">
+        <svg viewBox="0 0 260 110" class="w-36 h-auto mb-1" xmlns="http://www.w3.org/2000/svg">
+          <path d="M98 14 C138 14 166 30 166 56 C166 82 138 96 98 96 L82 96 L82 88 L90 88 L90 22 L82 22 L82 14 Z M107 26 L107 84 C132 84 147 73 147 56 C147 38 132 26 107 26 Z" fill="#5C0A22"/>
+          <g fill="#5C0A22">
+            <circle cx="122" cy="40" r="5" fill="#5C0A22"/>
+            <circle cx="122" cy="40" r="2" fill="#FFFFFF"/>
+            <rect x="120.5" y="30" width="3" height="6" rx="1"/>
+            <polygon points="118,44 121.5,45 111,76 108,75"/>
+            <polygon points="126,44 122.5,45 133,74 136,73"/>
+            <rect x="111" y="59" width="22" height="2.5" rx="1"/>
+          </g>
+          <path d="M62 76 C50 60 66 38 100 28 C142 15 188 18 198 34 C208 50 182 72 138 85 C98 97 72 90 62 76 Z" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+          <path d="M62 76 C52 62 68 42 96 32" fill="none" stroke="#5C0A22" stroke-width="5" stroke-linecap="round"/>
+          <path d="M168 24 C188 26 198 34 195 45 C190 62 158 78 122 87 C88 95 66 89 62 76" fill="none" stroke="#5C0A22" stroke-width="5.5" stroke-linecap="round"/>
+          <text x="130" y="108" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="25" fill="#5C0A22" letter-spacing="-0.5">DMathCenter</text>
+        </svg>
+        <h1 class="text-lg font-bold text-maroon-dark mt-1">Masuk ke DMathCenter</h1>
+        <p class="text-xs text-gray-500 mt-0.5">Masukkan password untuk mengakses data les.</p>
+      </div>
+
+      <form id="dmath-login-form" class="space-y-4">
+        <div>
+          <label for="dmath-password-input" class="block text-xs font-semibold text-gray-700 mb-1">
+            Password Akses
+          </label>
+          <div class="relative">
+            <input
+              id="dmath-password-input"
+              type="password"
+              required
+              autocomplete="current-password"
+              placeholder="Masukkan password..."
+              class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 pr-10 text-sm text-gray-900 focus:border-maroon focus:outline-none focus:ring-2 focus:ring-maroon/20"
+            />
+            <button
+              type="button"
+              onclick="togglePasswordVisibility()"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-maroon"
+              title="Tampilkan / Sembunyikan Password"
+            >
+              <i id="eye-icon" class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <p id="dmath-login-error" class="hidden text-xs font-medium text-red-600 bg-red-50 border border-red-100 rounded-lg px-3 py-2">
+          Password salah. Silakan coba lagi.
+        </p>
+
+        <button
+          type="submit"
+          class="w-full rounded-xl bg-maroon hover:bg-maroon-dark text-white font-semibold py-2.5 text-sm transition cursor-pointer shadow-sm"
+        >
+          <i class="fa-solid fa-right-to-bracket mr-1.5"></i> Masuk Laman
+        </button>
+      </form>
+    </div>
+  </div>
 
   <!-- Mobile Sidebar Overlay -->
   <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden no-print"></div>
@@ -141,25 +164,18 @@
       <div class="p-5 border-b border-gray-100 flex items-center justify-between">
         <div class="flex flex-col items-center w-full">
           <svg viewBox="0 0 260 110" class="w-44 h-auto" xmlns="http://www.w3.org/2000/svg">
-            <!-- Huruf D tebal maroon -->
             <path d="M98 14 C138 14 166 30 166 56 C166 82 138 96 98 96 L82 96 L82 88 L90 88 L90 22 L82 22 L82 14 Z M107 26 L107 84 C132 84 147 73 147 56 C147 38 132 26 107 26 Z" fill="#5C0A22"/>
-            <!-- Ikon Jangka / Kompas Matematika di dalam huruf D -->
             <g fill="#5C0A22">
               <circle cx="122" cy="40" r="5" fill="#5C0A22"/>
               <circle cx="122" cy="40" r="2" fill="#FFFFFF"/>
               <rect x="120.5" y="30" width="3" height="6" rx="1"/>
-              <!-- Kaki Kiri -->
               <polygon points="118,44 121.5,45 111,76 108,75"/>
-              <!-- Kaki Kanan -->
               <polygon points="126,44 122.5,45 133,74 136,73"/>
-              <!-- Garis Penyangga Tengah -->
               <rect x="111" y="59" width="22" height="2.5" rx="1"/>
             </g>
-            <!-- Garis Orbit Melingkar -->
             <path d="M62 76 C50 60 66 38 100 28 C142 15 188 18 198 34 C208 50 182 72 138 85 C98 97 72 90 62 76 Z" fill="none" stroke="#FFFFFF" stroke-width="6"/>
             <path d="M62 76 C52 62 68 42 96 32" fill="none" stroke="#5C0A22" stroke-width="5" stroke-linecap="round"/>
             <path d="M168 24 C188 26 198 34 195 45 C190 62 158 78 122 87 C88 95 66 89 62 76" fill="none" stroke="#5C0A22" stroke-width="5.5" stroke-linecap="round"/>
-            <!-- Teks DMathCenter -->
             <text x="130" y="108" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="25" fill="#5C0A22" letter-spacing="-0.5">DMathCenter</text>
           </svg>
           <span class="text-[11px] font-medium text-gray-500 mt-1 tracking-wide uppercase">Manajemen Les Matematika</span>
@@ -190,23 +206,26 @@
       </nav>
     </div>
 
-    <!-- Footer Info & Reset Data -->
-    <div class="p-4 border-t border-gray-100">
-      <div class="bg-maroon-soft rounded-xl p-3 mb-3">
+    <!-- Footer Info, Keluar & Reset Data -->
+    <div class="p-4 border-t border-gray-100 space-y-2">
+      <div class="bg-maroon-soft rounded-xl p-3">
         <p class="text-xs font-semibold text-maroon flex items-center gap-1.5">
           <i class="fa-solid fa-database"></i> Penyimpanan Lokal
         </p>
-        <p class="text-[11px] text-gray-600 mt-0.5">Data tersimpan otomatis di browser perangkat ini.</p>
+        <p class="text-[11px] text-gray-600 mt-0.5">Skala bayar: Rp 1 – Rp 120.000.</p>
       </div>
-      <button onclick="confirmResetData()" class="w-full py-2 px-3 rounded-lg text-xs font-medium text-gray-500 hover:text-red-600 hover:bg-red-50 transition-colors flex items-center justify-center gap-2">
-        <i class="fa-solid fa-rotate-left"></i> Reset ke Data Contoh
+      <button onclick="exitAppSession()" class="w-full py-2 px-3 rounded-lg text-xs font-semibold text-maroon bg-maroon-soft hover:bg-maroon hover:text-white transition-colors flex items-center justify-center gap-2 cursor-pointer">
+        <i class="fa-solid fa-right-from-bracket"></i> Keluar / Kunci Laman
+      </button>
+      <button onclick="confirmResetData()" class="w-full py-2 px-3 rounded-lg text-xs font-medium text-gray-500 hover:text-red-600 hover:bg-red-50 transition-colors flex items-center justify-center gap-2 cursor-pointer">
+        <i class="fa-solid fa-rotate-left"></i> Reset ke Data Backup
       </button>
     </div>
   </aside>
 
   <!-- Main Content Area -->
   <div id="main-content" class="lg:ml-64 min-h-screen flex flex-col">
-    
+
     <!-- Top Header -->
     <header class="bg-white border-b border-gray-200 sticky top-0 z-20 px-4 sm:px-6 py-3.5 flex items-center justify-between no-print">
       <div class="flex items-center gap-3">
@@ -218,7 +237,11 @@
           <p id="current-date" class="text-xs text-gray-500 hidden sm:block"></p>
         </div>
       </div>
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2.5">
+        <button onclick="exitAppSession()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-maroon-border text-maroon hover:bg-maroon hover:text-white transition-colors flex items-center gap-1.5 cursor-pointer" title="Keluar dan kunci laman">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Keluar</span>
+        </button>
         <div class="hidden sm:flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-full px-3 py-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
           <span class="text-xs font-medium text-gray-700">Admin DMathCenter</span>
@@ -232,14 +255,9 @@
     <!-- Dynamic Views Container -->
     <main class="p-4 sm:p-6 flex-1 max-w-7xl w-full mx-auto">
 
-      <!-- ========================================== -->
-      <!-- VIEW 1: DASHBOARD                          -->
-      <!-- ========================================== -->
+      <!-- VIEW 1: DASHBOARD -->
       <section id="view-dashboard" class="space-y-6">
-        
-        <!-- Stat Cards Grid -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <!-- Total Siswa Aktif -->
           <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
             <div class="flex items-center justify-between mb-3">
               <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Siswa Aktif</span>
@@ -258,7 +276,6 @@
             </div>
           </div>
 
-          <!-- Total Jadwal Minggu Ini -->
           <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
             <div class="flex items-center justify-between mb-3">
               <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Jadwal Minggu Ini</span>
@@ -275,7 +292,6 @@
             </p>
           </div>
 
-          <!-- Total Pendapatan Bulan Ini -->
           <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
             <div class="flex items-center justify-between mb-3">
               <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Pemasukan Lunas</span>
@@ -289,7 +305,6 @@
             </p>
           </div>
 
-          <!-- Total Tunggakan -->
           <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
             <div class="flex items-center justify-between mb-3">
               <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Tunggakan Tagihan</span>
@@ -299,19 +314,17 @@
             </div>
             <h2 id="stat-tunggakan" class="text-2xl font-extrabold text-red-600">Rp 0</h2>
             <p class="mt-3 pt-3 border-t border-gray-100 text-xs text-gray-600">
-              <strong id="stat-tunggakan-count" class="text-red-600">0 siswa</strong> belum melunasi
+              <strong id="stat-tunggakan-count" class="text-red-600">0 tagihan</strong> belum melunasi
             </p>
           </div>
         </div>
 
-        <!-- Charts Row -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <!-- Grafik Pemasukan Bulanan -->
           <div class="lg:col-span-2 bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
             <div class="flex items-center justify-between mb-4">
               <div>
                 <h3 class="text-base font-bold text-gray-800">Rekap Pemasukan per Bulan</h3>
-                <p class="text-xs text-gray-500">Perbandingan tagihan lunas dan belum lunas</p>
+                <p class="text-xs text-gray-500">Perbandingan tagihan lunas dan belum lunas (skala s.d. Rp 120.000)</p>
               </div>
             </div>
             <div class="h-64 relative">
@@ -319,7 +332,6 @@
             </div>
           </div>
 
-          <!-- Grafik Distribusi Siswa per Jenjang -->
           <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm flex flex-col">
             <div class="mb-4">
               <h3 class="text-base font-bold text-gray-800">Distribusi Siswa Aktif</h3>
@@ -331,9 +343,7 @@
           </div>
         </div>
 
-        <!-- Lists Row: Jadwal Hari Ini & Tagihan Belum Lunas -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- Jadwal Hari Ini -->
           <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
             <div class="flex items-center justify-between mb-4">
               <h3 class="text-base font-bold text-gray-800 flex items-center gap-2">
@@ -341,12 +351,9 @@
               </h3>
               <button onclick="switchTab('jadwal')" class="text-xs font-semibold text-maroon hover:underline">Lihat Semua</button>
             </div>
-            <div id="dashboard-today-schedule" class="space-y-3">
-              <!-- Diisi oleh JS -->
-            </div>
+            <div id="dashboard-today-schedule" class="space-y-3"></div>
           </div>
 
-          <!-- Tagihan Belum Lunas -->
           <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
             <div class="flex items-center justify-between mb-4">
               <h3 class="text-base font-bold text-gray-800 flex items-center gap-2">
@@ -354,20 +361,13 @@
               </h3>
               <button onclick="switchTab('pembayaran')" class="text-xs font-semibold text-maroon hover:underline">Kelola Pembayaran</button>
             </div>
-            <div id="dashboard-unpaid-list" class="space-y-3">
-              <!-- Diisi oleh JS -->
-            </div>
+            <div id="dashboard-unpaid-list" class="space-y-3"></div>
           </div>
         </div>
-
       </section>
 
-      <!-- ========================================== -->
-      <!-- VIEW 2: DATA & REKAP SISWA                 -->
-      <!-- ========================================== -->
+      <!-- VIEW 2: DATA & REKAP SISWA -->
       <section id="view-siswa" class="hidden space-y-5">
-        
-        <!-- Ringkasan Cepat Siswa Aktif per Jenjang -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div class="bg-maroon text-white rounded-xl p-4 shadow-sm">
             <p class="text-xs text-white/80 font-medium">Total Siswa Aktif</p>
@@ -387,7 +387,6 @@
           </div>
         </div>
 
-        <!-- Toolbar Filter & Tambah -->
         <div class="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
           <div class="flex flex-col sm:flex-row gap-2.5 flex-1">
             <div class="relative flex-1 max-w-sm">
@@ -406,12 +405,11 @@
               <option value="Non-Aktif">Non-Aktif</option>
             </select>
           </div>
-          <button onclick="openStudentModal()" class="bg-maroon hover:bg-maroon-light text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors flex items-center justify-center gap-2 shadow-sm">
+          <button onclick="openStudentModal()" class="bg-maroon hover:bg-maroon-light text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors flex items-center justify-center gap-2 shadow-sm cursor-pointer">
             <i class="fa-solid fa-plus"></i> Tambah Siswa
           </button>
         </div>
 
-        <!-- Tabel Siswa -->
         <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
@@ -426,21 +424,14 @@
                   <th class="py-3.5 px-4 text-center">Aksi</th>
                 </tr>
               </thead>
-              <tbody id="table-siswa-body" class="divide-y divide-gray-100 text-sm">
-                <!-- Diisi oleh JS -->
-              </tbody>
+              <tbody id="table-siswa-body" class="divide-y divide-gray-100 text-sm"></tbody>
             </table>
           </div>
         </div>
-
       </section>
 
-      <!-- ========================================== -->
-      <!-- VIEW 3: JADWAL SISWA                       -->
-      <!-- ========================================== -->
+      <!-- VIEW 3: JADWAL SISWA -->
       <section id="view-jadwal" class="hidden space-y-5">
-        
-        <!-- Toolbar Filter & Tambah Jadwal -->
         <div class="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
           <div class="flex flex-col sm:flex-row gap-2.5 flex-1">
             <select id="filter-hari" onchange="renderSchedulesTable()" class="px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-maroon/20 focus:border-maroon">
@@ -457,12 +448,11 @@
               <option value="Semua">Semua Tutor</option>
             </select>
           </div>
-          <button onclick="openScheduleModal()" class="bg-maroon hover:bg-maroon-light text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors flex items-center justify-center gap-2 shadow-sm">
+          <button onclick="openScheduleModal()" class="bg-maroon hover:bg-maroon-light text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors flex items-center justify-center gap-2 shadow-sm cursor-pointer">
             <i class="fa-solid fa-calendar-plus"></i> Tambah Jadwal
           </button>
         </div>
 
-        <!-- Tabel Jadwal -->
         <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
@@ -477,21 +467,14 @@
                   <th class="py-3.5 px-4 text-center">Aksi</th>
                 </tr>
               </thead>
-              <tbody id="table-jadwal-body" class="divide-y divide-gray-100 text-sm">
-                <!-- Diisi oleh JS -->
-              </tbody>
+              <tbody id="table-jadwal-body" class="divide-y divide-gray-100 text-sm"></tbody>
             </table>
           </div>
         </div>
-
       </section>
 
-      <!-- ========================================== -->
-      <!-- VIEW 4: REKAP PEMBAYARAN SISWA             -->
-      <!-- ========================================== -->
+      <!-- VIEW 4: REKAP PEMBAYARAN SISWA -->
       <section id="view-pembayaran" class="hidden space-y-5">
-
-        <!-- Header Khusus Cetak -->
         <div class="print-only mb-6 pb-4 border-b-2 border-maroon">
           <div class="flex items-center justify-between">
             <div>
@@ -504,8 +487,7 @@
             </div>
           </div>
         </div>
-        
-        <!-- Kartu Ringkasan Pembayaran -->
+
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm print-card">
             <p class="text-xs font-semibold text-gray-500 uppercase">Total Tagihan (Filter)</p>
@@ -521,7 +503,6 @@
           </div>
         </div>
 
-        <!-- Toolbar Filter & Aksi -->
         <div class="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between no-print">
           <div class="flex flex-col sm:flex-row gap-2.5 flex-1">
             <select id="filter-bulan-bayar" onchange="renderPaymentsTable()" class="px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-maroon/20 focus:border-maroon">
@@ -538,16 +519,15 @@
             </select>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button onclick="printPaymentReport()" class="bg-gray-100 hover:bg-gray-200 text-gray-800 px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors flex items-center gap-2">
+            <button onclick="printPaymentReport()" class="bg-gray-100 hover:bg-gray-200 text-gray-800 px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors flex items-center gap-2 cursor-pointer">
               <i class="fa-solid fa-print"></i> Cetak Rekap
             </button>
-            <button onclick="openPaymentModal()" class="bg-maroon hover:bg-maroon-light text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors flex items-center gap-2 shadow-sm">
+            <button onclick="openPaymentModal()" class="bg-maroon hover:bg-maroon-light text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors flex items-center gap-2 shadow-sm cursor-pointer">
               <i class="fa-solid fa-plus"></i> Catat Pembayaran
             </button>
           </div>
         </div>
 
-        <!-- Tabel Pembayaran -->
         <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden print-card">
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
@@ -563,13 +543,10 @@
                   <th class="py-3.5 px-4 text-center no-print">Aksi</th>
                 </tr>
               </thead>
-              <tbody id="table-pembayaran-body" class="divide-y divide-gray-100 text-sm">
-                <!-- Diisi oleh JS -->
-              </tbody>
+              <tbody id="table-pembayaran-body" class="divide-y divide-gray-100 text-sm"></tbody>
             </table>
           </div>
         </div>
-
       </section>
 
     </main>
@@ -616,16 +593,16 @@
           </div>
           <div>
             <label class="block text-xs font-semibold text-gray-700 mb-1">Kelas</label>
-            <input type="text" id="siswa-kelas" required placeholder="Contoh: 5 SD / 8 SMP" class="w-full px-3 py-2 text-sm border border-gray-300 rounded-xl focus:outline-none focus:border-maroon">
+            <input type="text" id="siswa-kelas" required placeholder="Contoh: 5 / 8 / 10" class="w-full px-3 py-2 text-sm border border-gray-300 rounded-xl focus:outline-none focus:border-maroon">
           </div>
         </div>
         <div>
           <label class="block text-xs font-semibold text-gray-700 mb-1">No. HP Orang Tua (WhatsApp)</label>
-          <input type="text" id="siswa-hp" required placeholder="0812xxxxxxxx" class="w-full px-3 py-2 text-sm border border-gray-300 rounded-xl focus:outline-none focus:border-maroon">
+          <input type="text" id="siswa-hp" required placeholder="0812xxxxxxxx atau -" class="w-full px-3 py-2 text-sm border border-gray-300 rounded-xl focus:outline-none focus:border-maroon">
         </div>
         <div>
-          <label class="block text-xs font-semibold text-gray-700 mb-1">Biaya Bulanan (Rp)</label>
-          <input type="number" id="siswa-biaya" required min="0" step="10000" placeholder="350000" class="w-full px-3 py-2 text-sm border border-gray-300 rounded-xl focus:outline-none focus:border-maroon">
+          <label class="block text-xs font-semibold text-gray-700 mb-1">Biaya Bulanan (Rp 1 – Rp 120.000)</label>
+          <input type="number" id="siswa-biaya" required min="1" max="120000" step="1" placeholder="120000" class="w-full px-3 py-2 text-sm border border-gray-300 rounded-xl focus:outline-none focus:border-maroon">
         </div>
         <div class="pt-2 flex justify-end gap-2">
           <button type="button" onclick="closeModal('modal-siswa')" class="px-4 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100 rounded-xl">Batal</button>
@@ -646,9 +623,7 @@
         <input type="hidden" id="jadwal-id">
         <div>
           <label class="block text-xs font-semibold text-gray-700 mb-1">Pilih Siswa</label>
-          <select id="jadwal-siswa-id" required class="w-full px-3 py-2 text-sm border border-gray-300 rounded-xl bg-white focus:outline-none focus:border-maroon">
-            <!-- Diisi otomatis oleh JS -->
-          </select>
+          <select id="jadwal-siswa-id" required class="w-full px-3 py-2 text-sm border border-gray-300 rounded-xl bg-white focus:outline-none focus:border-maroon"></select>
         </div>
         <div class="grid grid-cols-3 gap-3">
           <div class="col-span-1">
@@ -699,9 +674,7 @@
         <input type="hidden" id="bayar-id">
         <div>
           <label class="block text-xs font-semibold text-gray-700 mb-1">Pilih Siswa</label>
-          <select id="bayar-siswa-id" onchange="autoFillPaymentAmount()" required class="w-full px-3 py-2 text-sm border border-gray-300 rounded-xl bg-white focus:outline-none focus:border-maroon">
-            <!-- Diisi otomatis oleh JS -->
-          </select>
+          <select id="bayar-siswa-id" onchange="autoFillPaymentAmount()" required class="w-full px-3 py-2 text-sm border border-gray-300 rounded-xl bg-white focus:outline-none focus:border-maroon"></select>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
@@ -714,8 +687,8 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-gray-700 mb-1">Nominal (Rp)</label>
-            <input type="number" id="bayar-nominal" required min="0" class="w-full px-3 py-2 text-sm border border-gray-300 rounded-xl focus:outline-none focus:border-maroon">
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Nominal (Rp 1 – Rp 120.000)</label>
+            <input type="number" id="bayar-nominal" required min="1" max="120000" step="1" class="w-full px-3 py-2 text-sm border border-gray-300 rounded-xl focus:outline-none focus:border-maroon">
           </div>
         </div>
         <div class="grid grid-cols-2 gap-3">
@@ -754,7 +727,7 @@
     <span id="toast-msg">Berhasil disimpan!</span>
   </div>
 
-  <!-- Confirm Modal (Menggantikan confirm() bawaan browser) -->
+  <!-- Confirm Modal -->
   <div id="modal-confirm" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
     <div class="bg-white rounded-2xl w-full max-w-sm shadow-xl modal-animate p-6 text-center">
       <div class="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-3 text-xl">
@@ -773,15 +746,20 @@
   <!-- JAVASCRIPT LOGIC                           -->
   <!-- ========================================== -->
   <script>
-    // Storage Keys
+    const PASSWORD_LAMAN = 'Disaceocantik15';
+    const KUNCI_SESI_LAMAN = 'dmc_session_unlocked_v1';
+
     const STORAGE_KEY_SISWA = 'dmc_students_v1';
     const STORAGE_KEY_JADWAL = 'dmc_schedules_v1';
     const STORAGE_KEY_BAYAR = 'dmc_payments_v1';
 
-    // Current Period (Default sesuai waktu saat ini)
+    const MIN_NOMINAL = 1;
+    const MAX_NOMINAL = 120000;
     const CURRENT_MONTH_LABEL = 'Desember 2026';
 
-    // State
+    // Data bawaan dari backup_dmathcenter.txt (hanya dipakai jika localStorage kosong)
+    const backupPayload = {"dmc_schedules_v1":"[]","dmc_students_v1":"[{\"id\":1,\"nis\":\"DMC-001\",\"nama\":\"Sayyid Zaahir Janaki\",\"jenjang\":\"SMA\",\"kelas\":\"10\",\"hp\":\"088808746884\",\"biaya\":120000,\"status\":\"Aktif\"},{\"id\":2,\"nis\":\"DMC-002\",\"nama\":\"M. Shauqy Alfareza\",\"jenjang\":\"SMA\",\"kelas\":\"10\",\"hp\":\"081381782828\",\"biaya\":120000,\"status\":\"Aktif\"},{\"id\":3,\"nis\":\"DMC-003\",\"nama\":\"Cecilia\",\"jenjang\":\"SMA\",\"kelas\":\"11\",\"hp\":\"082246169159\",\"biaya\":120000,\"status\":\"Aktif\"},{\"id\":4,\"nis\":\"DMC-004\",\"nama\":\"Artha\",\"jenjang\":\"SMA\",\"kelas\":\"11\",\"hp\":\"081389447930\",\"biaya\":120000,\"status\":\"Aktif\"},{\"id\":5,\"nis\":\"DMC-005\",\"nama\":\"Zakiyah (Kiya)\",\"jenjang\":\"SMA\",\"kelas\":\"11\",\"hp\":\"085951565767\",\"biaya\":120000,\"status\":\"Aktif\"},{\"id\":6,\"nis\":\"DMC-006\",\"nama\":\"Chayara\",\"jenjang\":\"SMA\",\"kelas\":\"11\",\"hp\":\"085210850675\",\"biaya\":120000,\"status\":\"Aktif\"},{\"id\":7,\"nis\":\"DMC-007\",\"nama\":\"Najwa\",\"jenjang\":\"SMA\",\"kelas\":\"11\",\"hp\":\"089654412605\",\"biaya\":120000,\"status\":\"Aktif\"},{\"id\":8,\"nis\":\"DMC-008\",\"nama\":\"Adi Trio (SMK)\",\"jenjang\":\"SMA\",\"kelas\":\"11\",\"hp\":\"081298755846\",\"biaya\":120000,\"status\":\"Aktif\"},{\"id\":9,\"nis\":\"DMC-009\",\"nama\":\"Aisyah (Adik vio)\",\"jenjang\":\"SMA\",\"kelas\":\"10\",\"hp\":\"081717176518\",\"biaya\":120000,\"status\":\"Aktif\"},{\"id\":10,\"nis\":\"DMC-010\",\"nama\":\"Vidic\",\"jenjang\":\"SMA\",\"kelas\":\"11\",\"hp\":\"085774738139\",\"biaya\":120000,\"status\":\"Aktif\"},{\"id\":11,\"nis\":\"DMC-011\",\"nama\":\"Chelsi\",\"jenjang\":\"SMA\",\"kelas\":\"10\",\"hp\":\"082122970585\",\"biaya\":120000,\"status\":\"Aktif\"},{\"id\":12,\"nis\":\"DMC-012\",\"nama\":\"Meylisa (memey)\",\"jenjang\":\"SMA\",\"kelas\":\"10\",\"hp\":\"081287291374\",\"biaya\":120000,\"status\":\"Aktif\"},{\"id\":13,\"nis\":\"DMC-013\",\"nama\":\"Lilo (MAN 2 Karawang)\",\"jenjang\":\"SMA\",\"kelas\":\"10\",\"hp\":\"081510421230\",\"biaya\":120000,\"status\":\"Aktif\"},{\"id\":14,\"nis\":\"DMC-014\",\"nama\":\"Kinanti Cahyaning\",\"jenjang\":\"SMA\",\"kelas\":\"10\",\"hp\":\"085313727339\",\"biaya\":120000,\"status\":\"Aktif\"},{\"id\":15,\"nis\":\"DMC-015\",\"nama\":\"Nyata\",\"jenjang\":\"SMA\",\"kelas\":\"11\",\"hp\":\"085775474745\",\"biaya\":120000,\"status\":\"Aktif\"},{\"id\":16,\"nis\":\"DMC-016\",\"nama\":\"Raffa\",\"jenjang\":\"SMA\",\"kelas\":\"10\",\"hp\":\"089673390459\",\"biaya\":120000,\"status\":\"Aktif\"},{\"id\":17,\"nis\":\"DMC-017\",\"nama\":\"Rafifah Sakhi\",\"jenjang\":\"SMA\",\"kelas\":\"10\",\"hp\":\"085817580765\",\"biaya\":120000,\"status\":\"Aktif\"},{\"id\":18,\"nis\":\"DMC-018\",\"nama\":\"Tsabita\",\"jenjang\":\"SMA\",\"kelas\":\"10\",\"hp\":\"085283405240\",\"biaya\":120000,\"status\":\"Aktif\"},{\"id\":19,\"nis\":\"DMC-019\",\"nama\":\"Edwin Samuel\",\"jenjang\":\"SMA\",\"kelas\":\"10\",\"hp\":\"081275550866\",\"biaya\":120000,\"status\":\"Aktif\"},{\"id\":20,\"nis\":\"DMC-020\",\"nama\":\"Daffa (SMK)\",\"jenjang\":\"SMA\",\"kelas\":\"11\",\"hp\":\"081289125508\",\"biaya\":120000,\"status\":\"Aktif\"},{\"id\":21,\"nis\":\"DMC-021\",\"nama\":\"Syaqina (Ina)\",\"jenjang\":\"SMA\",\"kelas\":\"10\",\"hp\":\"082211298444\",\"biaya\":120000,\"status\":\"Aktif\"},{\"id\":22,\"nis\":\"DMC-022\",\"nama\":\"Farrel\",\"jenjang\":\"SMA\",\"kelas\":\"10\",\"hp\":\"081818880392\",\"biaya\":120000,\"status\":\"Aktif\"},{\"id\":23,\"nis\":\"DMC-023\",\"nama\":\"Villya\",\"jenjang\":\"SMA\",\"kelas\":\"11\",\"hp\":\"089686032057\",\"biaya\":120000,\"status\":\"Aktif\"},{\"id\":24,\"nis\":\"DMC-024\",\"nama\":\"Aura\",\"jenjang\":\"SMA\",\"kelas\":\"10\",\"hp\":\"085213874641\",\"biaya\":120000,\"status\":\"Aktif\"},{\"id\":25,\"nis\":\"DMC-025\",\"nama\":\"Fida (Smanet)\",\"jenjang\":\"SMA\",\"kelas\":\"11\",\"hp\":\"-\",\"biaya\":120000,\"status\":\"Aktif\"},{\"id\":26,\"nis\":\"DMC-026\",\"nama\":\"Yanti\",\"jenjang\":\"SMP\",\"kelas\":\"7\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":27,\"nis\":\"DMC-027\",\"nama\":\"Gabriel\",\"jenjang\":\"SMP\",\"kelas\":\"7\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":28,\"nis\":\"DMC-028\",\"nama\":\"Elsi\",\"jenjang\":\"SMP\",\"kelas\":\"7\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":29,\"nis\":\"DMC-029\",\"nama\":\"Theresya\",\"jenjang\":\"SMP\",\"kelas\":\"7\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":30,\"nis\":\"DMC-030\",\"nama\":\"Afifa\",\"jenjang\":\"SMP\",\"kelas\":\"7\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":31,\"nis\":\"DMC-031\",\"nama\":\"Celsi\",\"jenjang\":\"SMP\",\"kelas\":\"7\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":32,\"nis\":\"DMC-032\",\"nama\":\"Gendis Alya\",\"jenjang\":\"SMP\",\"kelas\":\"7\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":33,\"nis\":\"DMC-033\",\"nama\":\"Adzam\",\"jenjang\":\"SMP\",\"kelas\":\"7\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":34,\"nis\":\"DMC-034\",\"nama\":\"Zafran\",\"jenjang\":\"SMP\",\"kelas\":\"7\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":35,\"nis\":\"DMC-035\",\"nama\":\"Mika\",\"jenjang\":\"SMP\",\"kelas\":\"7\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":36,\"nis\":\"DMC-036\",\"nama\":\"Hansen\",\"jenjang\":\"SMP\",\"kelas\":\"7\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":38,\"nis\":\"DMC-038\",\"nama\":\"Queen (Adik Hawa)\",\"jenjang\":\"SMP\",\"kelas\":\"7\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":39,\"nis\":\"DMC-039\",\"nama\":\"Eugenia\",\"jenjang\":\"SMP\",\"kelas\":\"7\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":40,\"nis\":\"DMC-040\",\"nama\":\"Atifa\",\"jenjang\":\"SMP\",\"kelas\":\"7\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":41,\"nis\":\"DMC-041\",\"nama\":\"Cicilia\",\"jenjang\":\"SMP\",\"kelas\":\"7\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":42,\"nis\":\"DMC-042\",\"nama\":\"Nezya\",\"jenjang\":\"SMP\",\"kelas\":\"7\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":43,\"nis\":\"DMC-043\",\"nama\":\"Nadira\",\"jenjang\":\"SMP\",\"kelas\":\"8\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":44,\"nis\":\"DMC-044\",\"nama\":\"Stephen\",\"jenjang\":\"SMP\",\"kelas\":\"8\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":45,\"nis\":\"DMC-045\",\"nama\":\"Agatha\",\"jenjang\":\"SMP\",\"kelas\":\"8\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":46,\"nis\":\"DMC-046\",\"nama\":\"Grace\",\"jenjang\":\"SMP\",\"kelas\":\"8\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":47,\"nis\":\"DMC-047\",\"nama\":\"Febri\",\"jenjang\":\"SMP\",\"kelas\":\"8\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":48,\"nis\":\"DMC-048\",\"nama\":\"Rita\",\"jenjang\":\"SMP\",\"kelas\":\"8\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":49,\"nis\":\"DMC-049\",\"nama\":\"Nayla Aulia\",\"jenjang\":\"SMP\",\"kelas\":\"8\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":50,\"nis\":\"DMC-050\",\"nama\":\"Nayla Rara\",\"jenjang\":\"SMP\",\"kelas\":\"8\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":51,\"nis\":\"DMC-051\",\"nama\":\"Ardiansyah (Ardi)\",\"jenjang\":\"SMP\",\"kelas\":\"8\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":52,\"nis\":\"DMC-052\",\"nama\":\"Alisa\",\"jenjang\":\"SMP\",\"kelas\":\"8\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":53,\"nis\":\"DMC-053\",\"nama\":\"Nayla Putri\",\"jenjang\":\"SMP\",\"kelas\":\"8\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":54,\"nis\":\"DMC-054\",\"nama\":\"Ricko\",\"jenjang\":\"SMP\",\"kelas\":\"8\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":55,\"nis\":\"DMC-055\",\"nama\":\"Felicia\",\"jenjang\":\"SMP\",\"kelas\":\"8\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":56,\"nis\":\"DMC-056\",\"nama\":\"Pradnya (Anya)\",\"jenjang\":\"SMP\",\"kelas\":\"8\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":57,\"nis\":\"DMC-057\",\"nama\":\"Azkya\",\"jenjang\":\"SMP\",\"kelas\":\"8\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":58,\"nis\":\"DMC-058\",\"nama\":\"Jhon\",\"jenjang\":\"SMP\",\"kelas\":\"8\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":59,\"nis\":\"DMC-059\",\"nama\":\"Margareta\",\"jenjang\":\"SMP\",\"kelas\":\"8\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":60,\"nis\":\"DMC-060\",\"nama\":\"Kevin\",\"jenjang\":\"SMP\",\"kelas\":\"8\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":61,\"nis\":\"DMC-061\",\"nama\":\"Hesna\",\"jenjang\":\"SMP\",\"kelas\":\"8\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":62,\"nis\":\"DMC-062\",\"nama\":\"Neysha\",\"jenjang\":\"SMP\",\"kelas\":\"8\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":63,\"nis\":\"DMC-063\",\"nama\":\"Dafa\",\"jenjang\":\"SMP\",\"kelas\":\"8\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":64,\"nis\":\"DMC-064\",\"nama\":\"Gisela\",\"jenjang\":\"SMP\",\"kelas\":\"8\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":65,\"nis\":\"DMC-065\",\"nama\":\"Melisa\",\"jenjang\":\"SMP\",\"kelas\":\"8\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":66,\"nis\":\"DMC-066\",\"nama\":\"Stephano\",\"jenjang\":\"SMP\",\"kelas\":\"8\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":67,\"nis\":\"DMC-067\",\"nama\":\"Aida\",\"jenjang\":\"SMP\",\"kelas\":\"8\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":68,\"nis\":\"DMC-068\",\"nama\":\"Cindy\",\"jenjang\":\"SMP\",\"kelas\":\"8\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":69,\"nis\":\"DMC-069\",\"nama\":\"Naila Nurul\",\"jenjang\":\"SMP\",\"kelas\":\"8\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":70,\"nis\":\"DMC-070\",\"nama\":\"Keisya (Kece)\",\"jenjang\":\"SMP\",\"kelas\":\"8\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":71,\"nis\":\"DMC-071\",\"nama\":\"Gracia\",\"jenjang\":\"SMP\",\"kelas\":\"8\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":72,\"nis\":\"DMC-072\",\"nama\":\"Tian\",\"jenjang\":\"SMP\",\"kelas\":\"9\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":73,\"nis\":\"DMC-073\",\"nama\":\"Rio\",\"jenjang\":\"SMP\",\"kelas\":\"9\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":74,\"nis\":\"DMC-074\",\"nama\":\"Edwin\",\"jenjang\":\"SMP\",\"kelas\":\"9\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":75,\"nis\":\"DMC-075\",\"nama\":\"Ihsan\",\"jenjang\":\"SMP\",\"kelas\":\"9\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":76,\"nis\":\"DMC-076\",\"nama\":\"Naysha\",\"jenjang\":\"SMP\",\"kelas\":\"9\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":77,\"nis\":\"DMC-077\",\"nama\":\"Arkom\",\"jenjang\":\"SMP\",\"kelas\":\"9\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":78,\"nis\":\"DMC-078\",\"nama\":\"Danisa\",\"jenjang\":\"SMP\",\"kelas\":\"9\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":79,\"nis\":\"DMC-079\",\"nama\":\"Gabriel Vincent\",\"jenjang\":\"SMP\",\"kelas\":\"9\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":80,\"nis\":\"DMC-080\",\"nama\":\"Fahri\",\"jenjang\":\"SMP\",\"kelas\":\"9\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":81,\"nis\":\"DMC-081\",\"nama\":\"Devan\",\"jenjang\":\"SMP\",\"kelas\":\"9\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":82,\"nis\":\"DMC-082\",\"nama\":\"Ihsan (Kakak sanum)\",\"jenjang\":\"SMP\",\"kelas\":\"9\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":83,\"nis\":\"DMC-083\",\"nama\":\"M.Faeza\",\"jenjang\":\"SMP\",\"kelas\":\"9\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":84,\"nis\":\"DMC-084\",\"nama\":\"Shafa\",\"jenjang\":\"SMP\",\"kelas\":\"9\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":85,\"nis\":\"DMC-085\",\"nama\":\"Fransisco\",\"jenjang\":\"SMP\",\"kelas\":\"9\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":86,\"nis\":\"DMC-086\",\"nama\":\"Alesha Naufalyn\",\"jenjang\":\"SMP\",\"kelas\":\"9\",\"hp\":\"-\",\"biaya\":100000,\"status\":\"Aktif\"},{\"id\":87,\"nis\":\"DMC-087\",\"nama\":\"REIFAN (Pra SD)\",\"jenjang\":\"SD\",\"kelas\":\"0\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":88,\"nis\":\"DMC-088\",\"nama\":\"AYDAN (Pra SD)\",\"jenjang\":\"SD\",\"kelas\":\"0\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":89,\"nis\":\"DMC-089\",\"nama\":\"ZEA\",\"jenjang\":\"SD\",\"kelas\":\"1\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":90,\"nis\":\"DMC-090\",\"nama\":\"ALYSA\",\"jenjang\":\"SD\",\"kelas\":\"1\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":91,\"nis\":\"DMC-091\",\"nama\":\"GYA\",\"jenjang\":\"SD\",\"kelas\":\"1\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":92,\"nis\":\"DMC-092\",\"nama\":\"ZALFA\",\"jenjang\":\"SD\",\"kelas\":\"1\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":93,\"nis\":\"DMC-093\",\"nama\":\"NELZA\",\"jenjang\":\"SD\",\"kelas\":\"1\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":94,\"nis\":\"DMC-094\",\"nama\":\"KAYTHLIN\",\"jenjang\":\"SD\",\"kelas\":\"1\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":95,\"nis\":\"DMC-095\",\"nama\":\"NATALIA\",\"jenjang\":\"SD\",\"kelas\":\"1\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":96,\"nis\":\"DMC-096\",\"nama\":\"REY (Chakra)\",\"jenjang\":\"SD\",\"kelas\":\"1\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":97,\"nis\":\"DMC-097\",\"nama\":\"ALMIRA\",\"jenjang\":\"SD\",\"kelas\":\"1\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":98,\"nis\":\"DMC-098\",\"nama\":\"FERZIO\",\"jenjang\":\"SD\",\"kelas\":\"1\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":99,\"nis\":\"DMC-099\",\"nama\":\"ROBERT\",\"jenjang\":\"SD\",\"kelas\":\"1\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":100,\"nis\":\"DMC-100\",\"nama\":\"SOFIA\",\"jenjang\":\"SD\",\"kelas\":\"1\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":101,\"nis\":\"DMC-101\",\"nama\":\"M. RAYAN\",\"jenjang\":\"SD\",\"kelas\":\"1\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":102,\"nis\":\"DMC-102\",\"nama\":\"NAUFALYN\",\"jenjang\":\"SD\",\"kelas\":\"1\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":103,\"nis\":\"DMC-103\",\"nama\":\"CIARA\",\"jenjang\":\"SD\",\"kelas\":\"1\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":104,\"nis\":\"DMC-104\",\"nama\":\"ABDUL HANIF\",\"jenjang\":\"SD\",\"kelas\":\"2\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":105,\"nis\":\"DMC-105\",\"nama\":\"ESTER\",\"jenjang\":\"SD\",\"kelas\":\"2\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":106,\"nis\":\"DMC-106\",\"nama\":\"RAFAEL XAVIERO\",\"jenjang\":\"SD\",\"kelas\":\"2\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":107,\"nis\":\"DMC-107\",\"nama\":\"ADELIA\",\"jenjang\":\"SD\",\"kelas\":\"2\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":108,\"nis\":\"DMC-108\",\"nama\":\"CLARA\",\"jenjang\":\"SD\",\"kelas\":\"2\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":109,\"nis\":\"DMC-109\",\"nama\":\"MITA\",\"jenjang\":\"SD\",\"kelas\":\"2\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":110,\"nis\":\"DMC-110\",\"nama\":\"GRENALDI\",\"jenjang\":\"SD\",\"kelas\":\"2\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":111,\"nis\":\"DMC-111\",\"nama\":\"KIRANA\",\"jenjang\":\"SD\",\"kelas\":\"2\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":112,\"nis\":\"DMC-112\",\"nama\":\"AISYAH\",\"jenjang\":\"SD\",\"kelas\":\"2\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":113,\"nis\":\"DMC-113\",\"nama\":\"SHANUM\",\"jenjang\":\"SD\",\"kelas\":\"2\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":114,\"nis\":\"DMC-114\",\"nama\":\"SANIL\",\"jenjang\":\"SD\",\"kelas\":\"2\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":115,\"nis\":\"DMC-115\",\"nama\":\"SHAKILA\",\"jenjang\":\"SD\",\"kelas\":\"2\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":116,\"nis\":\"DMC-116\",\"nama\":\"ZUBAIR\",\"jenjang\":\"SD\",\"kelas\":\"2\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":117,\"nis\":\"DMC-117\",\"nama\":\"NICHOLAS\",\"jenjang\":\"SD\",\"kelas\":\"3\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":118,\"nis\":\"DMC-118\",\"nama\":\"DAMERO\",\"jenjang\":\"SD\",\"kelas\":\"3\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":119,\"nis\":\"DMC-119\",\"nama\":\"DENOVA\",\"jenjang\":\"SD\",\"kelas\":\"3\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":120,\"nis\":\"DMC-120\",\"nama\":\"KHAYLA\",\"jenjang\":\"SD\",\"kelas\":\"3\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":121,\"nis\":\"DMC-121\",\"nama\":\"ARSEN\",\"jenjang\":\"SD\",\"kelas\":\"3\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":122,\"nis\":\"DMC-122\",\"nama\":\"NOEL\",\"jenjang\":\"SD\",\"kelas\":\"3\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":123,\"nis\":\"DMC-123\",\"nama\":\"ZULAIKHA\",\"jenjang\":\"SD\",\"kelas\":\"3\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":124,\"nis\":\"DMC-124\",\"nama\":\"ADZKIA\",\"jenjang\":\"SD\",\"kelas\":\"3\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":125,\"nis\":\"DMC-125\",\"nama\":\"LORA\",\"jenjang\":\"SD\",\"kelas\":\"3\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":126,\"nis\":\"DMC-126\",\"nama\":\"HAIKAL\",\"jenjang\":\"SD\",\"kelas\":\"3\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":127,\"nis\":\"DMC-127\",\"nama\":\"JONATAN\",\"jenjang\":\"SD\",\"kelas\":\"3\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":128,\"nis\":\"DMC-128\",\"nama\":\"HISYAM\",\"jenjang\":\"SD\",\"kelas\":\"3\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":129,\"nis\":\"DMC-129\",\"nama\":\"MIKAEL\",\"jenjang\":\"SD\",\"kelas\":\"3\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":130,\"nis\":\"DMC-130\",\"nama\":\"HELSA\",\"jenjang\":\"SD\",\"kelas\":\"3\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":131,\"nis\":\"DMC-131\",\"nama\":\"CILA\",\"jenjang\":\"SD\",\"kelas\":\"3\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":132,\"nis\":\"DMC-132\",\"nama\":\"SELIN\",\"jenjang\":\"SD\",\"kelas\":\"3\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":133,\"nis\":\"DMC-133\",\"nama\":\"CANTIKA\",\"jenjang\":\"SD\",\"kelas\":\"3\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":134,\"nis\":\"DMC-134\",\"nama\":\"BRYAN\",\"jenjang\":\"SD\",\"kelas\":\"3\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":135,\"nis\":\"DMC-135\",\"nama\":\"DENDI\",\"jenjang\":\"SD\",\"kelas\":\"3\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":136,\"nis\":\"DMC-136\",\"nama\":\"GEONATAN\",\"jenjang\":\"SD\",\"kelas\":\"3\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":137,\"nis\":\"DMC-137\",\"nama\":\"HAFSOH\",\"jenjang\":\"SD\",\"kelas\":\"3\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":138,\"nis\":\"DMC-138\",\"nama\":\"ALIKA\",\"jenjang\":\"SD\",\"kelas\":\"3\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":139,\"nis\":\"DMC-139\",\"nama\":\"VIO\",\"jenjang\":\"SD\",\"kelas\":\"3\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":140,\"nis\":\"DMC-140\",\"nama\":\"AZRIEL\",\"jenjang\":\"SD\",\"kelas\":\"3\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":141,\"nis\":\"DMC-141\",\"nama\":\"ATAR\",\"jenjang\":\"SD\",\"kelas\":\"3\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"},{\"id\":142,\"nis\":\"DMC-142\",\"nama\":\"KIA\",\"jenjang\":\"SD\",\"kelas\":\"3\",\"hp\":\"-\",\"biaya\":60000,\"status\":\"Aktif\"}]","dmc_payments_v1":"[]"};
+
     let students = [];
     let schedules = [];
     let payments = [];
@@ -789,65 +767,115 @@
     let levelChartInstance = null;
     let pendingConfirmAction = null;
 
-    // Dummy Data Awal (Bahasa Indonesia)
-    const defaultStudents = [
-      { id: 1, nis: 'DMC-001', nama: 'Alya Putri Ramadhani', jenjang: 'SD', kelas: '6 SD', hp: '081288901234', biaya: 300000, status: 'Aktif' },
-      { id: 2, nis: 'DMC-002', nama: 'Bima Pratama Wijaya', jenjang: 'SMP', kelas: '8 SMP', hp: '081377654321', biaya: 350000, status: 'Aktif' },
-      { id: 3, nis: 'DMC-003', nama: 'Citra Kirana Sari', jenjang: 'SMA', kelas: '11 IPA', hp: '085712349876', biaya: 450000, status: 'Aktif' },
-      { id: 4, nis: 'DMC-004', nama: 'Dimas Saputra', jenjang: 'SMP', kelas: '9 SMP', hp: '081566778899', biaya: 350000, status: 'Aktif' },
-      { id: 5, nis: 'DMC-005', nama: 'Farhan Hakim', jenjang: 'SD', kelas: '4 SD', hp: '082133445566', biaya: 300000, status: 'Aktif' },
-      { id: 6, nis: 'DMC-006', nama: 'Gita Gutawa Lestari', jenjang: 'SMA', kelas: '12 IPA', hp: '081987654321', biaya: 450000, status: 'Aktif' },
-      { id: 7, nis: 'DMC-007', nama: 'Hafiz Alfarizi', jenjang: 'SMP', kelas: '7 SMP', hp: '085299887766', biaya: 350000, status: 'Non-Aktif' }
-    ];
+    // ==========================================
+    // LOGIN & KELUAR LAMAN
+    // ==========================================
+    function togglePasswordVisibility() {
+      const input = document.getElementById('dmath-password-input');
+      const icon = document.getElementById('eye-icon');
+      if (!input || !icon) return;
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+      } else {
+        input.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+      }
+    }
 
-    const defaultSchedules = [
-      { id: 1, studentId: 1, hari: 'Senin', mulai: '15:00', selesai: '16:30', tutor: 'Kak Rina', ruang: 'Offline - Ruang A' },
-      { id: 2, studentId: 2, hari: 'Senin', mulai: '16:30', selesai: '18:00', tutor: 'Kak Budi', ruang: 'Offline - Ruang B' },
-      { id: 3, studentId: 3, hari: 'Selasa', mulai: '16:00', selesai: '17:30', tutor: 'Kak Dimas', ruang: 'Online (Zoom)' },
-      { id: 4, studentId: 4, hari: 'Rabu', mulai: '15:30', selesai: '17:00', tutor: 'Kak Budi', ruang: 'Offline - Ruang A' },
-      { id: 5, studentId: 5, hari: 'Kamis', mulai: '14:00', selesai: '15:30', tutor: 'Kak Rina', ruang: 'Offline - Ruang B' },
-      { id: 6, studentId: 6, hari: 'Jumat', mulai: '16:00', selesai: '17:30', tutor: 'Kak Dimas', ruang: 'Offline - Ruang A' },
-      { id: 7, studentId: 1, hari: 'Sabtu', mulai: '09:00', selesai: '10:30', tutor: 'Kak Rina', ruang: 'Offline - Ruang A' }
-    ];
+    function unlockLoginScreen() {
+      const screen = document.getElementById('dmath-login-screen');
+      if (screen) screen.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
 
-    const defaultPayments = [
-      // Oktober 2026
-      { id: 1, studentId: 1, bulan: 'Oktober 2026', nominal: 300000, tanggal: '2026-10-05', metode: 'Transfer', status: 'Lunas' },
-      { id: 2, studentId: 2, bulan: 'Oktober 2026', nominal: 350000, tanggal: '2026-10-07', metode: 'QRIS', status: 'Lunas' },
-      { id: 3, studentId: 3, bulan: 'Oktober 2026', nominal: 450000, tanggal: '2026-10-10', metode: 'Transfer', status: 'Lunas' },
-      // November 2026
-      { id: 4, studentId: 1, bulan: 'November 2026', nominal: 300000, tanggal: '2026-11-04', metode: 'Transfer', status: 'Lunas' },
-      { id: 5, studentId: 2, bulan: 'November 2026', nominal: 350000, tanggal: '2026-11-08', metode: 'Tunai', status: 'Lunas' },
-      { id: 6, studentId: 3, bulan: 'November 2026', nominal: 450000, tanggal: '2026-11-12', metode: 'Transfer', status: 'Lunas' },
-      { id: 7, studentId: 4, bulan: 'November 2026', nominal: 350000, tanggal: '', metode: '-', status: 'Belum Lunas' },
-      // Desember 2026
-      { id: 8, studentId: 1, bulan: 'Desember 2026', nominal: 300000, tanggal: '2026-12-03', metode: 'QRIS', status: 'Lunas' },
-      { id: 9, studentId: 2, bulan: 'Desember 2026', nominal: 350000, tanggal: '2026-12-06', metode: 'Transfer', status: 'Lunas' },
-      { id: 10, studentId: 3, bulan: 'Desember 2026', nominal: 450000, tanggal: '2026-12-10', metode: 'Transfer', status: 'Lunas' },
-      { id: 11, studentId: 4, bulan: 'Desember 2026', nominal: 350000, tanggal: '', metode: '-', status: 'Belum Lunas' },
-      { id: 12, studentId: 5, bulan: 'Desember 2026', nominal: 300000, tanggal: '2026-12-11', metode: 'Tunai', status: 'Lunas' },
-      { id: 13, studentId: 6, bulan: 'Desember 2026', nominal: 450000, tanggal: '', metode: '-', status: 'Belum Lunas' }
-    ];
+    function lockLoginScreen() {
+      const screen = document.getElementById('dmath-login-screen');
+      const input = document.getElementById('dmath-password-input');
+      const errorMsg = document.getElementById('dmath-login-error');
+      if (screen) screen.classList.remove('hidden');
+      if (errorMsg) errorMsg.classList.add('hidden');
+      document.body.classList.add('overflow-hidden');
+      if (input) {
+        input.value = '';
+        input.type = 'password';
+        setTimeout(() => input.focus(), 50);
+      }
+    }
 
-    // Helper: Format Rupiah
+    function exitAppSession() {
+      showConfirm('Keluar dan kunci laman DMathCenter? Anda perlu memasukkan password kembali untuk membuka.', () => {
+        sessionStorage.removeItem(KUNCI_SESI_LAMAN);
+        lockLoginScreen();
+        // Mencoba menutup tab bila dibuka sebagai window/tab skrip; jika dibatasi browser, tetap terkunci di layar login
+        try {
+          window.close();
+        } catch (_) {}
+      });
+    }
+
+    function initAuthGate() {
+      const form = document.getElementById('dmath-login-form');
+      const input = document.getElementById('dmath-password-input');
+      const errorMsg = document.getElementById('dmath-login-error');
+
+      if (sessionStorage.getItem(KUNCI_SESI_LAMAN) === 'granted') {
+        unlockLoginScreen();
+      } else {
+        lockLoginScreen();
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (input && input.value === PASSWORD_LAMAN) {
+            sessionStorage.setItem(KUNCI_SESI_LAMAN, 'granted');
+            if (errorMsg) errorMsg.classList.add('hidden');
+            unlockLoginScreen();
+            showToast('Selamat datang kembali di DMathCenter!');
+          } else {
+            if (errorMsg) errorMsg.classList.remove('hidden');
+            if (input) {
+              input.value = '';
+              input.focus();
+            }
+          }
+        });
+      }
+    }
+
+    // ==========================================
+    // HELPER & VALIDASI SKALA NOMINAL (1 - 120.000)
+    // ==========================================
+    function clampNominal(val) {
+      const num = Number(val);
+      if (Number.isNaN(num)) return MIN_NOMINAL;
+      return Math.min(MAX_NOMINAL, Math.max(MIN_NOMINAL, Math.round(num)));
+    }
+
+    function isValidNominal(val) {
+      const num = Number(val);
+      return !Number.isNaN(num) && num >= MIN_NOMINAL && num <= MAX_NOMINAL;
+    }
+
     function formatRupiah(angka) {
       return 'Rp ' + Number(angka || 0).toLocaleString('id-ID');
     }
 
-    // Helper: Get Today's Day Name in Indonesian
     function getTodayName() {
       const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
       return days[new Date().getDay()];
     }
 
-    // Helper: Format Date Indo
     function formatDateIndo(dateStr) {
       if (!dateStr) return '-';
       const d = new Date(dateStr);
+      if (Number.isNaN(d.getTime())) return '-';
       return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
     }
 
-    // Toast
     function showToast(msg) {
       const toast = document.getElementById('toast');
       document.getElementById('toast-msg').textContent = msg;
@@ -855,7 +883,6 @@
       setTimeout(() => toast.classList.add('hidden'), 3000);
     }
 
-    // Modal Confirm
     function showConfirm(text, callback) {
       document.getElementById('confirm-text').textContent = text;
       pendingConfirmAction = callback;
@@ -871,17 +898,25 @@
       document.getElementById(id).classList.add('hidden');
     }
 
-    // Load & Save Data
+    // ==========================================
+    // LOAD & SAVE DATA (MENJAGA DATA LAMA)
+    // ==========================================
     function loadData() {
       const savedSiswa = localStorage.getItem(STORAGE_KEY_SISWA);
       const savedJadwal = localStorage.getItem(STORAGE_KEY_JADWAL);
       const savedBayar = localStorage.getItem(STORAGE_KEY_BAYAR);
 
-      students = savedSiswa ? JSON.parse(savedSiswa) : JSON.parse(JSON.stringify(defaultStudents));
-      schedules = savedJadwal ? JSON.parse(savedJadwal) : JSON.parse(JSON.stringify(defaultSchedules));
-      payments = savedBayar ? JSON.parse(savedBayar) : JSON.parse(JSON.stringify(defaultPayments));
+      const fallbackSiswa = JSON.parse(backupPayload.dmc_students_v1);
+      const fallbackJadwal = JSON.parse(backupPayload.dmc_schedules_v1);
+      const fallbackBayar = JSON.parse(backupPayload.dmc_payments_v1);
 
-      if (!savedSiswa) saveData();
+      students = savedSiswa !== null ? JSON.parse(savedSiswa) : fallbackSiswa;
+      schedules = savedJadwal !== null ? JSON.parse(savedJadwal) : fallbackJadwal;
+      payments = savedBayar !== null ? JSON.parse(savedBayar) : fallbackBayar;
+
+      if (savedSiswa === null || savedJadwal === null || savedBayar === null) {
+        saveData();
+      }
     }
 
     function saveData() {
@@ -891,17 +926,16 @@
     }
 
     function confirmResetData() {
-      showConfirm('Reset semua data ke data contoh awal? Data yang sudah diubah akan hilang.', () => {
-        students = JSON.parse(JSON.stringify(defaultStudents));
-        schedules = JSON.parse(JSON.stringify(defaultSchedules));
-        payments = JSON.parse(JSON.stringify(defaultPayments));
+      showConfirm('Kembalikan data ke data backup terakhir? Perubahan terbaru setelah backup akan tergantikan.', () => {
+        students = JSON.parse(backupPayload.dmc_students_v1);
+        schedules = JSON.parse(backupPayload.dmc_schedules_v1);
+        payments = JSON.parse(backupPayload.dmc_payments_v1);
         saveData();
         refreshAllViews();
-        showToast('Data berhasil direset ke contoh awal.');
+        showToast('Data berhasil dikembalikan ke backup terakhir.');
       });
     }
 
-    // Sidebar Toggle (Mobile)
     function toggleSidebar() {
       const sidebar = document.getElementById('sidebar');
       const overlay = document.getElementById('sidebar-overlay');
@@ -909,7 +943,6 @@
       overlay.classList.toggle('hidden');
     }
 
-    // Navigation Tab Switcher
     function switchTab(tab) {
       const views = ['dashboard', 'siswa', 'jadwal', 'pembayaran'];
       const titles = {
@@ -932,7 +965,6 @@
       activeBtn.classList.remove('text-gray-600', 'hover:bg-maroon-soft', 'hover:text-maroon');
       document.getElementById('page-title').textContent = titles[tab];
 
-      // Tutup sidebar di mobile
       if (window.innerWidth < 1024) {
         document.getElementById('sidebar').classList.add('-translate-x-full');
         document.getElementById('sidebar-overlay').classList.add('hidden');
@@ -981,7 +1013,6 @@
       document.getElementById('stat-tunggakan').textContent = formatRupiah(totalTunggakan);
       document.getElementById('stat-tunggakan-count').textContent = unpaidList.length + ' tagihan';
 
-      // Jadwal Hari Ini List
       const todayContainer = document.getElementById('dashboard-today-schedule');
       if (todaySchedules.length === 0) {
         todayContainer.innerHTML = `<div class="text-center py-6 text-gray-400 text-sm"><i class="fa-regular fa-calendar-xmark text-2xl mb-2 block"></i>Tidak ada jadwal les hari ini (${todayName}).</div>`;
@@ -1005,7 +1036,6 @@
         }).join('');
       }
 
-      // Tagihan Belum Lunas List
       const unpaidContainer = document.getElementById('dashboard-unpaid-list');
       const allUnpaid = payments.filter(p => p.status === 'Belum Lunas').slice(0, 5);
       if (allUnpaid.length === 0) {
@@ -1019,7 +1049,7 @@
                 <p class="text-sm font-semibold text-gray-800">${s.nama} <span class="text-xs font-normal text-gray-500">(${s.jenjang})</span></p>
                 <p class="text-xs text-red-600 font-medium">${p.bulan} • ${formatRupiah(p.nominal)}</p>
               </div>
-              <button onclick="markAsPaid(${p.id})" class="text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg transition-colors">
+              <button onclick="markAsPaid(${p.id})" class="text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg transition-colors cursor-pointer">
                 Tandai Lunas
               </button>
             </div>
@@ -1031,7 +1061,6 @@
     }
 
     function renderCharts(countSD, countSMP, countSMA) {
-      // 1. Level Distribution Chart (Doughnut)
       const ctxLevel = document.getElementById('levelChart').getContext('2d');
       if (levelChartInstance) levelChartInstance.destroy();
       levelChartInstance = new Chart(ctxLevel, {
@@ -1055,7 +1084,6 @@
         }
       });
 
-      // 2. Income Chart (Bar)
       const months = ['Oktober 2026', 'November 2026', 'Desember 2026'];
       const lunasData = months.map(m => payments.filter(p => p.bulan === m && p.status === 'Lunas').reduce((a,b) => a + Number(b.nominal), 0));
       const belumData = months.map(m => payments.filter(p => p.bulan === m && p.status === 'Belum Lunas').reduce((a,b) => a + Number(b.nominal), 0));
@@ -1095,8 +1123,9 @@
           scales: {
             y: {
               beginAtZero: true,
+              suggestedMax: MAX_NOMINAL,
               ticks: {
-                callback: (val) => 'Rp ' + (val / 1000) + 'k'
+                callback: (val) => 'Rp ' + Number(val).toLocaleString('id-ID')
               }
             }
           }
@@ -1112,7 +1141,6 @@
       const filterJenjang = document.getElementById('filter-jenjang').value;
       const filterStatus = document.getElementById('filter-status-siswa').value;
 
-      // Update Rekap Atas
       const aktif = students.filter(s => s.status === 'Aktif');
       document.getElementById('rekap-siswa-total').textContent = aktif.length;
       document.getElementById('rekap-siswa-sd').textContent = aktif.filter(s => s.jenjang === 'SD').length;
@@ -1120,7 +1148,7 @@
       document.getElementById('rekap-siswa-sma').textContent = aktif.filter(s => s.jenjang === 'SMA').length;
 
       const filtered = students.filter(s => {
-        const matchSearch = s.nama.toLowerCase().includes(search) || s.hp.includes(search) || s.nis.toLowerCase().includes(search);
+        const matchSearch = s.nama.toLowerCase().includes(search) || String(s.hp).includes(search) || s.nis.toLowerCase().includes(search);
         const matchJenjang = filterJenjang === 'Semua' || s.jenjang === filterJenjang;
         const matchStatus = filterStatus === 'Semua' || s.status === filterStatus;
         return matchSearch && matchJenjang && matchStatus;
@@ -1148,8 +1176,8 @@
             </span>
           </td>
           <td class="py-3 px-4 text-center whitespace-nowrap">
-            <button onclick="openStudentModal(${s.id})" class="text-blue-600 hover:bg-blue-50 p-1.5 rounded-lg" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
-            <button onclick="deleteStudent(${s.id})" class="text-red-600 hover:bg-red-50 p-1.5 rounded-lg ml-1" title="Hapus"><i class="fa-solid fa-trash"></i></button>
+            <button onclick="openStudentModal(${s.id})" class="text-blue-600 hover:bg-blue-50 p-1.5 rounded-lg cursor-pointer" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
+            <button onclick="deleteStudent(${s.id})" class="text-red-600 hover:bg-red-50 p-1.5 rounded-lg ml-1 cursor-pointer" title="Hapus"><i class="fa-solid fa-trash"></i></button>
           </td>
         </tr>
       `).join('');
@@ -1166,19 +1194,26 @@
         document.getElementById('siswa-jenjang').value = s.jenjang;
         document.getElementById('siswa-kelas').value = s.kelas;
         document.getElementById('siswa-hp').value = s.hp;
-        document.getElementById('siswa-biaya').value = s.biaya;
+        document.getElementById('siswa-biaya').value = clampNominal(s.biaya);
         document.getElementById('siswa-status').value = s.status;
       } else {
         document.getElementById('modal-siswa-title').textContent = 'Tambah Data Siswa';
         document.getElementById('siswa-id').value = '';
         const nextNum = String(students.length + 1).padStart(3, '0');
         document.getElementById('siswa-nis').value = `DMC-${nextNum}`;
+        document.getElementById('siswa-biaya').value = MAX_NOMINAL;
       }
       document.getElementById('modal-siswa').classList.remove('hidden');
     }
 
     function saveStudent(e) {
       e.preventDefault();
+      const rawBiaya = Number(document.getElementById('siswa-biaya').value);
+      if (!isValidNominal(rawBiaya)) {
+        showToast(`Biaya bulanan harus dalam skala Rp ${MIN_NOMINAL} – Rp ${MAX_NOMINAL.toLocaleString('id-ID')}.`);
+        return;
+      }
+
       const id = document.getElementById('siswa-id').value;
       const data = {
         nis: document.getElementById('siswa-nis').value.trim(),
@@ -1186,7 +1221,7 @@
         jenjang: document.getElementById('siswa-jenjang').value,
         kelas: document.getElementById('siswa-kelas').value.trim(),
         hp: document.getElementById('siswa-hp').value.trim(),
-        biaya: Number(document.getElementById('siswa-biaya').value),
+        biaya: Math.round(rawBiaya),
         status: document.getElementById('siswa-status').value
       };
 
@@ -1219,7 +1254,7 @@
     // CRUD JADWAL
     // ==========================================
     function populateTutorFilter() {
-      const tutors = [...new Set(schedules.map(j => j.tutor))];
+      const tutors = [...new Set(schedules.map(j => j.tutor).filter(Boolean))];
       const select = document.getElementById('filter-tutor');
       const currentVal = select.value;
       select.innerHTML = `<option value="Semua">Semua Tutor</option>` + tutors.map(t => `<option value="${t}">${t}</option>`).join('');
@@ -1228,7 +1263,7 @@
 
     function populateStudentSelect(selectId) {
       const select = document.getElementById(selectId);
-      select.innerHTML = students.map(s => `<option value="${s.id}">${s.nama} (${s.jenjang})</option>`).join('');
+      select.innerHTML = students.map(s => `<option value="${s.id}">${s.nis} - ${s.nama} (${s.jenjang})</option>`).join('');
     }
 
     function renderSchedulesTable() {
@@ -1238,7 +1273,7 @@
 
       const filtered = schedules
         .filter(j => (filterHari === 'Semua' || j.hari === filterHari) && (filterTutor === 'Semua' || j.tutor === filterTutor))
-        .sort((a, b) => dayOrder[a.hari] - dayOrder[b.hari] || a.mulai.localeCompare(b.mulai));
+        .sort((a, b) => (dayOrder[a.hari] || 99) - (dayOrder[b.hari] || 99) || a.mulai.localeCompare(b.mulai));
 
       const tbody = document.getElementById('table-jadwal-body');
       if (filtered.length === 0) {
@@ -1262,8 +1297,8 @@
               </span>
             </td>
             <td class="py-3 px-4 text-center whitespace-nowrap">
-              <button onclick="openScheduleModal(${j.id})" class="text-blue-600 hover:bg-blue-50 p-1.5 rounded-lg" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
-              <button onclick="deleteSchedule(${j.id})" class="text-red-600 hover:bg-red-50 p-1.5 rounded-lg ml-1" title="Hapus"><i class="fa-solid fa-trash"></i></button>
+              <button onclick="openScheduleModal(${j.id})" class="text-blue-600 hover:bg-blue-50 p-1.5 rounded-lg cursor-pointer" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
+              <button onclick="deleteSchedule(${j.id})" class="text-red-600 hover:bg-red-50 p-1.5 rounded-lg ml-1 cursor-pointer" title="Hapus"><i class="fa-solid fa-trash"></i></button>
             </td>
           </tr>
         `;
@@ -1326,7 +1361,7 @@
     }
 
     // ==========================================
-    // CRUD PEMBAYARAN
+    // CRUD PEMBAYARAN (SKALA 1 - 120.000)
     // ==========================================
     function renderPaymentsTable() {
       const filterBulan = document.getElementById('filter-bulan-bayar').value;
@@ -1369,9 +1404,9 @@
               </span>
             </td>
             <td class="py-3 px-4 text-center whitespace-nowrap no-print">
-              ${!isLunas ? `<button onclick="markAsPaid(${p.id})" class="text-emerald-600 hover:bg-emerald-50 p-1.5 rounded-lg" title="Tandai Lunas"><i class="fa-solid fa-check-double"></i></button>` : ''}
-              <button onclick="openPaymentModal(${p.id})" class="text-blue-600 hover:bg-blue-50 p-1.5 rounded-lg ml-1" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
-              <button onclick="deletePayment(${p.id})" class="text-red-600 hover:bg-red-50 p-1.5 rounded-lg ml-1" title="Hapus"><i class="fa-solid fa-trash"></i></button>
+              ${!isLunas ? `<button onclick="markAsPaid(${p.id})" class="text-emerald-600 hover:bg-emerald-50 p-1.5 rounded-lg cursor-pointer" title="Tandai Lunas"><i class="fa-solid fa-check-double"></i></button>` : ''}
+              <button onclick="openPaymentModal(${p.id})" class="text-blue-600 hover:bg-blue-50 p-1.5 rounded-lg ml-1 cursor-pointer" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
+              <button onclick="deletePayment(${p.id})" class="text-red-600 hover:bg-red-50 p-1.5 rounded-lg ml-1 cursor-pointer" title="Hapus"><i class="fa-solid fa-trash"></i></button>
             </td>
           </tr>
         `;
@@ -1381,7 +1416,7 @@
     function autoFillPaymentAmount() {
       const sid = document.getElementById('bayar-siswa-id').value;
       const s = students.find(st => st.id == sid);
-      if (s) document.getElementById('bayar-nominal').value = s.biaya;
+      if (s) document.getElementById('bayar-nominal').value = clampNominal(s.biaya);
     }
 
     function togglePaymentDateField() {
@@ -1406,7 +1441,7 @@
         document.getElementById('bayar-id').value = p.id;
         document.getElementById('bayar-siswa-id').value = p.studentId;
         document.getElementById('bayar-bulan').value = p.bulan;
-        document.getElementById('bayar-nominal').value = p.nominal;
+        document.getElementById('bayar-nominal').value = clampNominal(p.nominal);
         document.getElementById('bayar-status').value = p.status;
         document.getElementById('bayar-metode').value = p.metode;
         document.getElementById('bayar-tanggal').value = p.tanggal;
@@ -1423,12 +1458,18 @@
 
     function savePayment(e) {
       e.preventDefault();
+      const rawNominal = Number(document.getElementById('bayar-nominal').value);
+      if (!isValidNominal(rawNominal)) {
+        showToast(`Nominal pembayaran harus dalam skala Rp ${MIN_NOMINAL} – Rp ${MAX_NOMINAL.toLocaleString('id-ID')}.`);
+        return;
+      }
+
       const id = document.getElementById('bayar-id').value;
       const status = document.getElementById('bayar-status').value;
       const data = {
         studentId: Number(document.getElementById('bayar-siswa-id').value),
         bulan: document.getElementById('bayar-bulan').value,
-        nominal: Number(document.getElementById('bayar-nominal').value),
+        nominal: Math.round(rawNominal),
         status: status,
         metode: status === 'Lunas' ? document.getElementById('bayar-metode').value : '-',
         tanggal: status === 'Lunas' ? document.getElementById('bayar-tanggal').value : ''
@@ -1451,6 +1492,7 @@
     function markAsPaid(id) {
       const idx = payments.findIndex(p => p.id === id);
       if (idx !== -1) {
+        payments[idx].nominal = clampNominal(payments[idx].nominal);
         payments[idx].status = 'Lunas';
         payments[idx].tanggal = new Date().toISOString().split('T')[0];
         if (payments[idx].metode === '-') payments[idx].metode = 'Transfer';
@@ -1483,24 +1525,10 @@
       document.getElementById('current-date').textContent = new Date().toLocaleDateString('id-ID', {
         weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
       });
+      initAuthGate();
       loadData();
       refreshAllViews();
     });
   </script>
-<script>
-// Script for the starter page. It does nothing if the button isn't there.
-const button = document.getElementById('greet');
-const message = document.getElementById('message');
-let clicks = 0;
-
-if (button && message) {
-  button.addEventListener('click', () => {
-    clicks += 1;
-    message.textContent = `Hello! You clicked ${clicks} time${clicks === 1 ? '' : 's'}.`;
-    console.log('Button clicked', clicks);
-  });
-}
-
-</script>
 </body>
 </html>
